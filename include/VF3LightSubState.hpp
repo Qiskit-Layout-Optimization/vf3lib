@@ -102,7 +102,7 @@ namespace vflib
 
 		core_len = orig_core_len = 0;
 
-		core_len_c = (uint32_t*)calloc(classes_count, sizeof(uint32_t));
+		core_len_c = new uint32_t[classes_count]();
 
 		dir = new nodeDir_t[n1];
 		predecessors = new nodeID_t[n1];
@@ -140,9 +140,7 @@ namespace vflib
 
 		dir = state.dir;
 		predecessors = state.predecessors;
-		share_count = state.share_count;
-
-		++ *share_count;
+		//share_count has already been copied and increased by State(state)
 
 	}
 

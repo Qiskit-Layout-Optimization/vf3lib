@@ -65,6 +65,9 @@ The parallel version has the following extra parameters:
 * -h GSS depth limit. The states belonging to the first "h" levels of the State Space are forced to be put in the GSS. 0 means only the first state is put in the GSS (Default 3)
 * -k Use a lock-free stack as GSS
 
+### Minimum-cost matching (C++ API)
+`include/ObjectiveMatchingEngine.hpp` adds a branch-and-bound engine that returns the cheapest matching under an additive `MatchingObjective` (vertex/pair costs, feasibility tests, an initial upper bound, call and trial limits). It works with any sequential state providing `GetGraph1()`, such as `VF3LightSubState`, and is used by the Qiskit plugin in the sibling `plugins` repository.
+
 ## Datasets
 VF3 has been benchmarked on the following databases of graphs:
 * [MIVIA ARG](https://mivia.unisa.it/datasets/graph-database/arg-database/)
